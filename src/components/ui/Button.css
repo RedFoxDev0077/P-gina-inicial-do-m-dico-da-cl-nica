@@ -1,0 +1,98 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px; /* tap target, mobile a11y */
+  padding: 12px 28px;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn__icon {
+  display: inline-flex;
+  color: var(--c-star);
+}
+
+/* variants ------------------------------------------------------------- */
+
+.btn--primary {
+  background-color: var(--c-blue);
+  border-color: var(--c-blue);
+  color: #fff;
+}
+
+.btn--primary:hover {
+  background-color: var(--c-blue-dark);
+  border-color: var(--c-blue-dark);
+}
+
+/* the reference header CTA: white pill, navy text, red border on hover */
+.btn--light {
+  background-color: #fff;
+  border-color: #fff;
+  color: var(--c-navy);
+}
+
+.btn--light:hover {
+  border-color: var(--c-danger);
+}
+
+.btn--outline {
+  background-color: transparent;
+  border-color: var(--c-blue);
+  color: var(--c-blue-ink);
+}
+
+.btn--outline:hover {
+  background-color: var(--c-blue);
+  color: #fff;
+}
+
+.btn--outline .btn__icon {
+  color: currentColor;
+}
+
+/* sizes ---------------------------------------------------------------- */
+
+.btn--sm {
+  min-height: 44px;
+  padding: 10px 20px;
+  font-size: 0.875rem;
+}
+
+.btn--lg {
+  padding: 16px 40px;
+  font-size: 1.0625rem;
+}
+
+.btn--full {
+  display: flex;
+  width: 100%;
+}
+
+.btn[disabled],
+.btn[aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}

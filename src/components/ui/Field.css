@@ -1,0 +1,66 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 0 18px;
+}
+
+.field__label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--c-text);
+}
+
+.field__required {
+  margin-left: 3px;
+  color: var(--c-danger);
+}
+
+.field__control {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid #cfd6df;
+  border-radius: var(--radius);
+  background-color: #fff;
+  color: var(--c-text);
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.4;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.field__control:focus {
+  border-color: var(--c-blue);
+  box-shadow: 0 0 0 3px rgba(0, 115, 209, 0.18);
+  outline: none;
+}
+
+.field__control--error {
+  border-color: var(--c-danger);
+}
+
+.field__control--error:focus {
+  box-shadow: 0 0 0 3px rgba(166, 55, 59, 0.18);
+}
+
+textarea.field__control {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.field__hint {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--c-text-muted);
+}
+
+.field__error {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--c-danger);
+}

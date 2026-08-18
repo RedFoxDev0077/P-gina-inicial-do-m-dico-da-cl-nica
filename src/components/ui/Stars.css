@@ -1,0 +1,10 @@
+.stars {
+  display: inline-flex;
+  gap: 2px;
+  color: var(--c-star);
+  vertical-align: middle;
+}
+
+.stars__star {
+  flex: none;
+}
