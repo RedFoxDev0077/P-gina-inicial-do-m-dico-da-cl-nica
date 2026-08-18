@@ -1,0 +1,120 @@
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  /* the panel sits translated off-screen while closed - clipping it here keeps
+     it from widening the document and creating a horizontal scroll on mobile */
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.drawer--open {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.drawer__backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  background-color: rgba(9, 46, 84, 0.55);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.drawer--open .drawer__backdrop {
+  opacity: 1;
+}
+
+.drawer__panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(86vw, 340px);
+  height: 100%;
+  padding: 18px 20px 28px;
+  overflow-y: auto;
+  background-color: #fff;
+  color: var(--c-text);
+  box-shadow: -8px 0 26px rgba(0, 0, 0, 0.2);
+  transform: translateX(100%);
+  transition: transform 0.24s ease;
+}
+
+.drawer--open .drawer__panel {
+  transform: translateX(0);
+}
+
+.drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--c-line);
+}
+
+.drawer__title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--c-navy);
+}
+
+.drawer__close {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  font-size: 1.125rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.drawer__list {
+  margin-bottom: 20px;
+}
+
+.drawer__link {
+  display: block;
+  padding: 13px 4px;
+  border-bottom: 1px solid var(--c-line);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.drawer__sublist {
+  padding: 4px 0 8px 14px;
+}
+
+.drawer__sublink {
+  display: block;
+  padding: 9px 4px;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-decoration: none;
+  color: var(--c-text-muted);
+}
+
+.drawer__sublink:hover {
+  color: var(--c-blue);
+}
+
+.drawer__cta {
+  margin-top: auto;
+}
+
+@media (min-width: 1025px) {
+  .drawer {
+    display: none;
+  }
+}

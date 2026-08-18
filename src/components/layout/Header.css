@@ -1,0 +1,226 @@
+.header {
+  background-color: var(--c-navy);
+  color: #fff;
+}
+
+.header__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding-block: 20px 24px;
+  text-align: center;
+}
+
+.header__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+}
+
+.header__logo {
+  flex: none;
+  display: block;
+  line-height: 0;
+}
+
+.header__logo img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+}
+
+.header__tagline {
+  flex: 1;
+  margin: 0;
+  font-size: var(--fs-h1-m);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* hamburger ------------------------------------------------------------ */
+
+.header__burger {
+  flex: none;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 48px;
+  height: 48px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  cursor: pointer;
+}
+
+.header__burger-slice {
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  background-color: #fff;
+}
+
+/* navigation ----------------------------------------------------------- */
+
+.header__nav {
+  display: none;
+}
+
+.header__cta .btn {
+  width: 100%;
+}
+
+/* tablet + desktop ----------------------------------------------------- */
+
+@media (min-width: 768px) {
+  .header__inner {
+    padding-block: 25px 20px;
+    gap: 20px;
+  }
+
+  .header__logo img {
+    width: 72px;
+    height: 72px;
+  }
+
+  .header__tagline {
+    font-size: var(--fs-h1);
+  }
+
+  .header__cta .btn {
+    width: auto;
+  }
+}
+
+@media (min-width: 1025px) {
+  .header__inner {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      'logo tagline cta'
+      'nav nav nav';
+    align-items: center;
+    column-gap: 28px;
+    row-gap: 10px;
+    padding-block: 25px 20px;
+  }
+
+  .header__bar {
+    grid-area: logo;
+    width: auto;
+  }
+
+  .header__logo img {
+    width: 88px;
+    height: 88px;
+  }
+
+  .header__tagline {
+    grid-area: tagline;
+    text-align: left;
+  }
+
+  .header__burger {
+    display: none;
+  }
+
+  .header__nav {
+    grid-area: nav;
+    display: block;
+  }
+
+  .header__cta {
+    grid-area: cta;
+  }
+
+  .header__nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 2px 8px;
+  }
+
+  .header__nav-item {
+    position: relative;
+  }
+
+  /* the reference separates top-level items with a dot */
+  .header__nav-item + .header__nav-item::before {
+    content: '\00b7';
+    position: absolute;
+    left: -6px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 8px;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .header__nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 10px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    color: #fff;
+    border-bottom: 2px solid transparent;
+  }
+
+  .header__nav-link:hover {
+    border-bottom-color: #fff;
+  }
+
+  .header__caret {
+    font-size: 0.625rem;
+    line-height: 1;
+  }
+
+  .header__submenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 20;
+    min-width: 260px;
+    padding: 8px 0;
+    border-radius: var(--radius);
+    background-color: #fff;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease,
+      visibility 0.15s;
+  }
+
+  .header__nav-item:hover .header__submenu,
+  .header__nav-item:focus-within .header__submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .header__submenu-link {
+    display: block;
+    padding: 10px 18px;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    text-align: left;
+    text-decoration: none;
+    color: var(--c-text);
+  }
+
+  .header__submenu-link:hover {
+    background-color: var(--c-surface-alt);
+    color: var(--c-blue);
+  }
+}
