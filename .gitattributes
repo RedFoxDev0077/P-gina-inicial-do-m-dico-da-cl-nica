@@ -1,0 +1,10 @@
+* text=auto eol=lf
+
+# shell scripts must keep LF so the hook and CI run on Linux
+*.sh text eol=lf
+.githooks/* text eol=lf
+
+# binaries
+*.png binary
+*.webp binary
+*.jpg binary
