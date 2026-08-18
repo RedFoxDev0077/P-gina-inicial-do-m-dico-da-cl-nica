@@ -1,0 +1,44 @@
+name: CI
+
+# Criteria 2 (clean code, no console/ESLint errors) and 3 (Lighthouse mobile
+# above 90) are checked on every push and pull request, so the repository
+# itself shows whether they pass - nothing has to be run locally to see it.
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  quality:
+    name: ESLint + build + Lighthouse (mobile)
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: ESLint (no errors, no warnings)
+        run: npm run lint
+
+      - name: Build (client + SSR + pre-render)
+        run: npm run build
+
+      - name: Lighthouse CI (mobile, asserts >= 90)
+        run: npm run lhci
+
+      - name: Upload Lighthouse report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-report
+          path: .lighthouseci/report
+          if-no-files-found: ignore

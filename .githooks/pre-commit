@@ -1,0 +1,9 @@
+#!/bin/sh
+# Runs ESLint before every commit, so a commit with an error or a warning
+# never lands on a branch. Enabled by `npm install` (see the prepare script),
+# or manually with: git config core.hooksPath .githooks
+set -e
+
+echo "pre-commit: running ESLint..."
+npm run --silent lint
+echo "pre-commit: ok"
