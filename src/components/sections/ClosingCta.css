@@ -1,0 +1,31 @@
+.closing__faq {
+  margin-bottom: 24px;
+}
+
+.closing__body {
+  margin: 0 auto 26px;
+  max-width: 70ch;
+  font-size: 0.9375rem;
+  line-height: 2;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.closing__reviews {
+  display: block;
+  width: min(100%, 682px);
+  margin: 30px auto 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background-color: #fff;
+}
+
+.closing__reviews img {
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 768px) {
+  .closing__body {
+    font-size: 1.125rem;
+  }
+}
