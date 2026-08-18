@@ -1,0 +1,41 @@
+{
+  "name": "my-brazilian-doctor-home",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Home Page clone of mybraziliandoctor.com.br - React + Vite + React Router, pre-rendered for Lighthouse mobile 90+",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run build:client && npm run build:server && npm run prerender",
+    "build:client": "vite build --outDir dist --ssrManifest",
+    "build:server": "vite build --outDir dist-ssr --ssr src/entry-server.jsx",
+    "prerender": "node scripts/prerender.js",
+    "preview": "vite preview --port 4173",
+    "lint": "eslint . --max-warnings=0",
+    "lint:fix": "eslint . --fix",
+    "lhci": "lhci autorun",
+    "prepare": "git config core.hooksPath .githooks || exit 0",
+    "optimize:images": "node scripts/optimize-images.mjs"
+  },
+  "dependencies": {
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "react-router-dom": "^6.26.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.12.0",
+    "@lhci/cli": "^0.14.0",
+    "@vitejs/plugin-react": "^4.3.2",
+    "eslint": "^9.12.0",
+    "eslint-plugin-jsx-a11y": "^6.10.0",
+    "eslint-plugin-react": "^7.37.1",
+    "eslint-plugin-react-hooks": "^5.0.0",
+    "eslint-plugin-react-refresh": "^0.4.12",
+    "globals": "^15.11.0",
+    "sharp": "^0.33.5",
+    "vite": "^5.4.8"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
