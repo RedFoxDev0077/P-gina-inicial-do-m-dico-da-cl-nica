@@ -1,0 +1,55 @@
+.offers__grid {
+  display: grid;
+  gap: 18px;
+}
+
+.offers__item {
+  display: flex;
+}
+
+.offers__icon {
+  width: 180px;
+  height: 90px;
+  margin-bottom: 14px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.offers__title {
+  margin-bottom: 10px;
+  color: var(--c-deep);
+}
+
+.offers__text {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: var(--c-text-muted);
+}
+
+.offers__cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+@media (min-width: 768px) {
+  .offers__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .offers__text {
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 1025px) {
+  .offers__grid {
+    gap: 28px;
+  }
+
+  .offers__cta {
+    margin-top: 40px;
+  }
+}
