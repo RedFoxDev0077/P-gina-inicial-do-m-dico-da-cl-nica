@@ -33,6 +33,11 @@
   color: var(--c-star);
 }
 
+/* CTA labels stay on one line; the row wraps instead of the words */
+.btn__label {
+  white-space: nowrap;
+}
+
 /* variants ------------------------------------------------------------- */
 
 .btn--primary {
