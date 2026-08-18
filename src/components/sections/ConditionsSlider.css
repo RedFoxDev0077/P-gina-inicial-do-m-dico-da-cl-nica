@@ -1,0 +1,134 @@
+.slider__viewport {
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 6px var(--gutter) 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+.slider__track {
+  display: flex;
+  gap: 16px;
+}
+
+.slider__slide {
+  flex: 0 0 84%;
+  scroll-snap-align: start;
+  display: flex;
+}
+
+.slider__title {
+  margin-bottom: 10px;
+  color: var(--c-deep);
+}
+
+.slider__text {
+  margin: 0 0 16px;
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: var(--c-text-muted);
+}
+
+.slider__link {
+  margin-top: auto;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--c-blue-ink);
+  text-decoration: none;
+}
+
+.slider__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* controls -------------------------------------------------------------- */
+
+.slider__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.slider__arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--c-blue);
+  border-radius: 50%;
+  background-color: #fff;
+  color: var(--c-blue-ink);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.slider__arrow:hover:not(:disabled) {
+  background-color: var(--c-blue);
+  color: #fff;
+}
+
+.slider__arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.slider__dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.slider__dot {
+  display: block;
+  width: 22px;
+  height: 22px;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.slider__dot::after {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: #c9d3e0;
+  transition: background-color 0.15s ease;
+}
+
+.slider__dot--active::after {
+  background-color: var(--c-blue);
+}
+
+@media (min-width: 768px) {
+  .slider__slide {
+    flex-basis: calc((100% - 16px) / 2);
+  }
+
+  .slider__text {
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 1025px) {
+  .slider__track {
+    gap: 24px;
+  }
+
+  .slider__slide {
+    flex-basis: calc((100% - 48px) / 3);
+  }
+}
